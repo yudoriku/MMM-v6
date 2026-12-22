@@ -1,0 +1,21 @@
+plugins { id "com.android.application" }
+android {
+    namespace "ph.mmm.app"
+    compileSdk 34
+    defaultConfig {
+        applicationId "ph.mmm.app"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    // Fixed key so new builds install over old ones and keep your data
+    signingConfigs {
+        debug {
+            storeFile file("../mmm.keystore")
+            storePassword "mmm12345"
+            keyAlias "mmm"
+            keyPassword "mmm12345"
+        }
+    }
+}
